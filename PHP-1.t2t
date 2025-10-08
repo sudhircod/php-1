@@ -1,0 +1,60 @@
+<?php
+
+$users = [
+    "john" => "john123",
+    "alice" => "alice456",
+    "bob" => "bob789"
+];
+
+
+function userExists($username, $users) {
+    return isset($users[$username]);
+}
+
+
+function validatePassword($username, $password, $users) {
+    return $users[$username] === $password;
+}
+
+function loginUser($username, $password, $users) {
+    if(userExists($username, $users)) {
+        if(validatePassword($username, $password, $users)) {
+            return "Login successful! Welcome, $username.";
+        } else {
+            return "Incorrect password.";
+        }
+    } else {
+        return "User not found.";
+    }
+}
+
+$message = "";
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $inputUsername = trim($_POST['username']);
+    $inputPassword = trim($_POST['password']);
+    
+    $message = loginUser($inputUsername, $inputPassword, $users);
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>User Login</title>
+</head>
+<body>
+    <h2>User Login Form</h2>
+    
+    <form method="post" action="">
+        <label for="username">Username:</label> <br>
+        <input type="text" id="username" name="username" required> <br><br>
+        
+        <label for="password">Password:</label> <br>
+        <input type="password" id="password" name="password" required> <br><br>
+        
+        <input type="submit" value="Login">
+    </form>
+
+    <p><?php echo htmlspecialchars($message); ?></p>
+</body>
+</html>
